@@ -1,0 +1,23 @@
+{
+  "name": "landing",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal landing page: psychologist, data scientist. Cloudflare Worker with static assets.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "preview": "wrangler dev --remote",
+    "check": "wrangler deploy --dry-run --outdir dist",
+    "vendor": "node scripts/vendor.mjs",
+    "placeholders": "node scripts/placeholders.mjs"
+  },
+  "devDependencies": {
+    "asciinema-player": "^3.19.0",
+    "wrangler": "^4.170.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "workerd@1.20261129.1": true
+  }
+}
