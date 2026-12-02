@@ -476,6 +476,12 @@ code {
   display: block;
 }
 
+.shot-img:has(img) {
+  border-style: solid;
+  border-color: var(--line);
+  background-image: none;
+}
+
 .shot figcaption {
   margin-top: 0.55rem;
   font-size: 0.82rem;
@@ -518,8 +524,9 @@ code {
   box-shadow: var(--shadow);
 }
 
-.cast-card:hover {
-  border-color: color-mix(in srgb, var(--accent) 35%, var(--line));
+.cast-card:hover,
+.cast-card[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
 }
 
 .cast-card h3 {

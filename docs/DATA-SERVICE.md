@@ -15,15 +15,15 @@ heterogeneous records**, plus a place to show it.
 
 ## Subdomain
 
-Recommended: **`data.yourdomain.com`**
+Recommended: **`data.urdaibayc.com`**
 
 - It is a durable home for this project and any future ones (`/migration`, `/projects/...`)
   rather than a one-off `migracion.` that has to be renamed later.
 - Spanish-facing content can live at `/migracion` without a second domain.
 - If the NGO wants its own brand later, a dedicated hostname can point at the same service.
 
-Alternatives: `migracion.yourdomain.com` (clearer, narrower) or
-`proyectos.yourdomain.com` (broader, vaguer). Pick `data.` unless the NGO has a naming
+Alternatives: `migracion.urdaibayc.com` (clearer, narrower) or
+`proyectos.urdaibayc.com` (broader, vaguer). Pick `data.` unless the NGO has a naming
 preference.
 
 ## Two audiences, two access levels
@@ -69,7 +69,7 @@ BigQuery  ──  Dataform / dbt models  ──  tests + docs
         └──► Looker Studio (internal exploration)
 
 Cloudflare
-  ├── data.yourdomain.com  → Worker (public summary, static + API calls)
+  ├── data.urdaibayc.com    → Worker (public summary, static + API calls)
   ├── Access in front of /internal and the API's private routes
   └── DNS / TLS / caching
 ```
@@ -127,7 +127,7 @@ publish."
 | 3–4 | Ingestion into BigQuery; normalization; first quality report |
 | 5 | Entity resolution + documented match rate; caveats list |
 | 6 | Aggregate models; internal Looker Studio views for the NGO |
-| 7 | Public page at `data.yourdomain.com` (aggregates only) + Access on the private view |
+| 7 | Public page at `data.urdaibayc.com` (aggregates only) + Access on the private view |
 | 8 | Handover: docs, queries, refresh instructions, review with the NGO |
 
 Adjust to the proposal you submitted; this is the technical spine, not the contractual one.

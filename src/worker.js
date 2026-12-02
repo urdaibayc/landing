@@ -22,8 +22,12 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
 
-    // http -> https for everything except local development.
-    if (!isLocal && url.protocol === 'http:') {
+    // http -> https in production. Cloudflare's edge sends CF-Visitor on all
+    // real traffic; local `wrangler dev` rewrites url.hostname to the first route
+    // in wrangler.jsonc without setting CF-Visitor, so checking it avoids a
+    // local redirect loop.
+    const cfVisitor = request.headers.get('cf-visitor') || '';
+    if (!isLocal && url.protocol === 'http:' && cfVisitor.includes('"http"')) {
       url.protocol = 'https:';
       return Response.redirect(url.toString(), 301);
     }

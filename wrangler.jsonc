@@ -10,17 +10,15 @@
     "run_worker_first": true
   },
   "vars": {
-    // Replace both with the real domain before attaching custom domains.
-    // APEX_HOST is redirected to CANONICAL_HOST with a 301.
-    "APEX_HOST": "example.com",
-    "CANONICAL_HOST": "www.example.com"
+    // APEX_HOST is redirected to CANONICAL_HOST with a 301 in src/worker.js.
+    "APEX_HOST": "urdaibayc.com",
+    "CANONICAL_HOST": "www.urdaibayc.com"
   },
+  "routes": [
+    { "pattern": "www.urdaibayc.com", "custom_domain": true },
+    { "pattern": "urdaibayc.com", "custom_domain": true }
+  ],
   "observability": {
     "enabled": true
   }
-
-  // Custom domains are added after the first deploy, from the dashboard
-  // (Workers > landing > Settings > Domains & Routes) or with:
-  //   npx wrangler deploy --domain www.example.com
-  // See docs/DEPLOY.md for the full sequence.
 }

@@ -4,28 +4,29 @@
 
 - [x] Repo, Worker config, static assets pipeline
 - [x] Page structure, copy draft, light/dark design
-- [x] Apex → `www` redirect in `src/worker.js`
-- [x] Security and cache headers (`public/_headers`)
-- [x] Photo gallery placeholders
+- [x] Apex → `www` redirect in `src/worker.js` (`urdaibayc.com` → `www.urdaibayc.com`)
+- [x] Custom domain routes configured in `wrangler.jsonc`
+- [x] GitHub and LinkedIn credentials wired into hero, footer, and JSON-LD
+- [x] Security and cache headers (`public/_headers`, including `'wasm-unsafe-eval'` for asciinema)
+- [x] Cat placeholder images generated for gallery (`public/photos/`) and OG card (`public/og-image.png`)
 - [x] asciinema player vendored, lazy-loaded, empty state
 - [x] Documentation set
 
 ## Now — launch the site
 
-- [ ] Fill `[NAME]`, email, GitHub, LinkedIn
+- [ ] Fill `[NAME]` and `[hello@urdaibayc.com]`
 - [ ] Name the NGOs, AI firm, marketing firm, bootcamp, institutions
 - [ ] Write the clinical practice focus line
 - [ ] Decide on the "freelance" wording and the timeline gaps (`docs/CONTENT.md`)
-- [ ] Replace `example.com` in `wrangler.jsonc`, `index.html`, `sitemap.xml`, `robots.txt`
 - [ ] Delete the draft banner in `public/index.html`
 - [ ] `npm run placeholders` returns nothing
-- [ ] Deploy to `workers.dev`, then attach `www` and apex (`docs/DEPLOY.md`)
-- [ ] Add `public/cv.pdf`
-- [ ] Add `public/og-image.png` (1200×630) and uncomment the OG tags
+- [ ] Run `npx wrangler login`, remove conflicting `@`/`www` `A`/`AAAA` records in Cloudflare DNS, then `npm run deploy` (`docs/DEPLOY.md`)
+- [ ] Add `public/cv.pdf` and uncomment the Résumé link in `public/index.html`
 
 ## Next — content
 
-- [ ] Six photos, with consent (`docs/PHOTOS.md`)
+- [ ] Replace the six cat placeholder photos with real photos, with consent (`docs/PHOTOS.md`)
+- [ ] Replace `public/og-image.png` cat placeholder with final social card if desired
 - [ ] One or two asciinema recordings (`docs/ASCIINEMA.md`)
 - [ ] Fill the two placeholder project cards
 - [ ] Write up PIDASI as a project, not just a bullet
@@ -35,7 +36,7 @@
 
 - [ ] Push to GitHub, connect Workers Builds, enable preview deployments
 - [ ] Cloudflare Web Analytics (cookieless, no banner needed)
-- [ ] Email Routing: `hello@yourdomain.com` → inbox
+- [ ] Email Routing: `hello@urdaibayc.com` → inbox
 - [ ] Optional: contact form via Worker + Turnstile
 - [ ] Optional: `www` → apex decision revisited if the site moves
 
@@ -43,7 +44,7 @@
 
 Full plan: [`docs/DATA-SERVICE.md`](DATA-SERVICE.md)
 
-- [ ] Confirm `data.yourdomain.com`
+- [ ] Confirm `data.urdaibayc.com`
 - [ ] GCP project, BigQuery, Cloud Storage, Cloud Run
 - [ ] Codebook before SQL
 - [ ] Aggregate-only public view; Access on the private view

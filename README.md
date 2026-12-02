@@ -5,7 +5,7 @@ Personal landing page: psychologist of sixteen years, now building data and AI s
 Static site served by a Cloudflare Worker. No framework, no build step for the page itself —
 plain HTML and CSS, with a small script that loads terminal recordings on demand.
 
-**Live:** `https://www.example.com` _(replace once the domain is attached)_
+**Live:** `https://www.urdaibayc.com` _(once `wrangler login` + `npm run deploy` runs)_
 
 ## Stack
 
@@ -62,8 +62,8 @@ separate, documented step: [docs/DEPLOY.md](docs/DEPLOY.md).
 - **Copy and structure** — `public/index.html`. Sections are labelled with `01 — About`, etc.
 - **Visual design** — `public/styles.css`. Tokens are at the top; dark mode is a
   `prefers-color-scheme` block.
-- **Domain** — `APEX_HOST` / `CANONICAL_HOST` in `wrangler.jsonc`, plus `canonical`, `og:url`,
-  `sitemap.xml`, `robots.txt`.
+- **Domain** — `APEX_HOST`, `CANONICAL_HOST`, and `routes` in `wrangler.jsonc`, plus
+  `canonical`, `og:url`, `og:image`, `sitemap.xml`, `robots.txt` (all set to `urdaibayc.com`).
 - **Photos** — drop files in `public/photos/`, then replace the `<figure>` placeholders.
 - **Recordings** — `public/casts/` and `index.json`.
 - **Headers** — `public/_headers` (CSP, cache policy).

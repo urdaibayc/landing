@@ -25,7 +25,7 @@ async function init(mount) {
   playerHost.hidden = true;
 
   for (const cast of casts) {
-    grid.append(makeCard(cast, playerHost));
+    grid.append(makeCard(cast, grid, playerHost));
   }
 
   mount.replaceChildren(grid, playerHost);
@@ -42,10 +42,11 @@ async function loadIndex() {
   }
 }
 
-function makeCard(cast, playerHost) {
+function makeCard(cast, grid, playerHost) {
   const card = document.createElement('button');
   card.type = 'button';
   card.className = 'cast-card';
+  card.setAttribute('aria-pressed', 'false');
 
   const title = document.createElement('h3');
   title.textContent = cast.title || 'Recording';
@@ -58,21 +59,28 @@ function makeCard(cast, playerHost) {
   meta.textContent = cast.date || '';
 
   card.append(title, summary, meta);
-  card.addEventListener('click', () => play(cast, playerHost));
+  card.addEventListener('click', () => play(cast, card, grid, playerHost));
   return card;
 }
 
-async function play(cast, playerHost) {
+let activePlayer = null;
+
+async function play(cast, card, grid, playerHost) {
   try {
     await loadPlayer();
   } catch {
     return;
   }
 
+  for (const btn of grid.querySelectorAll('.cast-card')) {
+    btn.setAttribute('aria-pressed', String(btn === card));
+  }
+
+  activePlayer?.dispose?.();
   playerHost.hidden = false;
   playerHost.replaceChildren();
 
-  window.AsciinemaPlayer.create(cast.src, playerHost, {
+  activePlayer = window.AsciinemaPlayer.create(cast.src, playerHost, {
     fit: 'width',
     autoPlay: true,
     ...(cast.player || {}),

@@ -1,7 +1,7 @@
 # Deploy
 
-Everything here assumes the domain's DNS is already on Cloudflare (it is: registered at
-Cloudflare, zone active).
+Everything here assumes the `urdaibayc.com` DNS zone is active on Cloudflare (confirmed:
+nameservers `garrett.ns.cloudflare.com` and `lady.ns.cloudflare.com`).
 
 ## 1. Prerequisites
 
@@ -11,75 +11,68 @@ npx wrangler login  # opens the browser, one time
 npx wrangler whoami # confirm the account
 ```
 
-## 2. First deploy (workers.dev)
+## 2. Clean up conflicting DNS records for `urdaibayc.com`
+
+`wrangler.jsonc` already declares both custom domains under `routes`:
+
+```jsonc
+"routes": [
+  { "pattern": "www.urdaibayc.com", "custom_domain": true },
+  { "pattern": "urdaibayc.com", "custom_domain": true }
+]
+```
+
+Right now, DNS lookups show existing proxied `A` and `AAAA` records on **both** `urdaibayc.com`
+and `www.urdaibayc.com`. Before attaching Custom Domains (either via `npm run deploy` or
+the dashboard), check **Cloudflare Dashboard → `urdaibayc.com` → DNS → Records**:
+
+| Type | Name | Target / Value | Proxy | Action |
+| --- | --- | --- | --- | --- |
+| `A` / `AAAA` / `CNAME` | `@` (`urdaibayc.com`) | Any old origin / parking IP | Any | **Delete** so Worker Custom Domain can own `@` |
+| `A` / `AAAA` / `CNAME` | `www` | Any old origin / parking IP | Any | **Delete** so Worker Custom Domain can own `www` |
+| Worker | `www.urdaibayc.com` | Worker `landing` | Proxied | Created automatically by Wrangler / Custom Domains |
+| Worker | `urdaibayc.com` | Worker `landing` | Proxied | Created automatically by Wrangler / Custom Domains (`src/worker.js` returns 301 → `www`) |
+| `CNAME` or Worker | `data` | Future migration data Worker | Proxied | Add later when `data.urdaibayc.com` launches (`docs/DATA-SERVICE.md`) |
+| `MX` / `TXT` | `@` | Cloudflare Email Routing | DNS only | Created automatically if you enable Email Routing for `hello@urdaibayc.com` |
+
+> **Why delete old `A`/`AAAA`/`CNAME` records first?** Cloudflare will refuse (or stall) a
+> Worker Custom Domain if a conflicting `A`, `AAAA`, or `CNAME` record already exists on the
+> same hostname. When Cloudflare creates a Custom Domain record, it shows up in DNS as a
+> `Worker` record (or proxied `AAAA 100::` placeholder in raw DNS lookups).
+
+## 3. First deploy (from local to Cloudflare)
 
 ```bash
 npm run check     # dry run, catches config errors
-npm run deploy
+npm run deploy    # deploys Worker, static assets, and attaches routes
 ```
 
-Wrangler prints a URL like `https://landing.<your-subdomain>.workers.dev`. Open it and check:
+Wrangler deploys the `landing` Worker, uploads `./public`, and registers `www.urdaibayc.com`
+and `urdaibayc.com` as Custom Domains. Certificates usually issue in a minute or two.
 
-- The page renders, light and dark mode both work.
-- `/404` returns the 404 page.
-- `curl -sI https://landing.<sub>.workers.dev | grep -i content-security` shows the CSP.
+To test on `*.workers.dev` **without** touching `urdaibayc.com` yet, temporarily remove or
+comment out `routes` in `wrangler.jsonc` before running `npm run deploy`.
 
-The apex redirect does nothing yet — `APEX_HOST` is still `example.com`.
+Alternative for the apex: remove `urdaibayc.com` from `routes` in `wrangler.jsonc` and add a
+**Redirect Rule** (Rules → Redirect Rules) sending `urdaibayc.com/*` to
+`https://www.urdaibayc.com/$1` with a 301. The Worker approach is preferred here because the
+redirect rule stays versioned in `src/worker.js` and testable locally.
 
-## 3. Point the config at the real domain
-
-Edit `wrangler.jsonc`:
-
-```jsonc
-"vars": {
-  "APEX_HOST": "yourdomain.com",
-  "CANONICAL_HOST": "www.yourdomain.com"
-}
-```
-
-Then update the absolute URLs in:
-
-- `public/index.html` — `<link rel="canonical">`, `og:url`, JSON-LD `url`
-- `public/sitemap.xml` — `<loc>`
-- `public/robots.txt` — `Sitemap:`
-
-## 4. Attach the custom domains
-
-In the dashboard: **Workers & Pages → landing → Settings → Domains & Routes → Add custom
-domain.**
-
-Add **both**:
-
-1. `www.yourdomain.com` — this is the canonical site.
-2. `yourdomain.com` — the apex. It has to be routed to the Worker too, otherwise the Worker
-   never sees the request and cannot redirect it.
-
-Cloudflare creates the DNS records and certificates automatically. Certificates usually
-issue in a minute or two.
-
-> **Conflict check:** if the apex already has `A`, `AAAA`, or `CNAME` records (an old host, a
-> parking page), they will block the custom domain. Delete them first. The apex Worker record
-> Cloudflare creates is a proxied `AAAA` to `100::`, which is normal.
-
-Alternative for the apex: skip step 2 and add a **Redirect Rule** (Rules → Redirect Rules)
-sending `yourdomain.com/*` to `https://www.yourdomain.com/$1` with a 301. That keeps DNS
-records out of the Worker but moves the logic out of the repo. The Worker approach is
-preferred here because the rule is versioned and testable.
-
-## 5. Verify
+## 4. Verify
 
 ```bash
-curl -sI https://yourdomain.com | head -5      # expect 301 -> https://www.yourdomain.com/
-curl -sI https://www.yourdomain.com | head -5  # expect 200
-curl -sI https://www.yourdomain.com/photos/    # expect 404 page, not a crash
+curl -sI https://urdaibayc.com | head -5      # expect 301 -> https://www.urdaibayc.com/
+curl -sI https://www.urdaibayc.com | head -5  # expect 200
+curl -sI https://www.urdaibayc.com/photos/    # expect 404 page, not a crash
+curl -sI https://www.urdaibayc.com | grep -i content-security
 ```
 
-Check the redirect preserves path and query: `curl -sI https://yourdomain.com/about?x=1`
-should point at `https://www.yourdomain.com/about?x=1`.
+Check the redirect preserves path and query: `curl -sI "https://urdaibayc.com/about?x=1"`
+should point at `https://www.urdaibayc.com/about?x=1`.
 
-## 6. Continuous deploys (Workers Builds)
+## 5. Continuous deploys (Workers Builds)
 
-1. Push this repo to GitHub.
+1. Push this repo to GitHub (`https://github.com/urdaibayc`).
 2. Dashboard → **Workers & Pages → landing → Settings → Builds → Connect**.
 3. Build command: `npm ci && npm run vendor`
    Deploy command: `npx wrangler deploy`
@@ -90,7 +83,7 @@ should point at `https://www.yourdomain.com/about?x=1`.
 `npm run vendor` is only needed if `public/vendor/` is not committed. It is committed, so the
 build command can be just `npm ci`; the vendor step keeps it honest either way.
 
-## 7. Rollback and logs
+## 6. Rollback and logs
 
 ```bash
 npx wrangler deployments list
@@ -101,7 +94,7 @@ npx wrangler versions list   # version history
 
 Rollback is instant and does not require a rebuild.
 
-## 8. Local vs remote
+## 7. Local vs remote
 
 ```bash
 npm run dev       # local workerd, fast, no account needed

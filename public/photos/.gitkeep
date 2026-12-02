@@ -1,7 +1,0 @@
-# Photos go here.
-
-Add resized, approved images (WebP/AVIF/JPEG, long edge ~1600 px, under 250 KB) and reference
-them from `public/index.html`. See docs/PHOTOS.md for sizes, alt text, and consent rules.
-
-This file only exists so the directory is tracked before the first photo lands. It is safe to
-delete once there is at least one image.

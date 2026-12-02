@@ -32,8 +32,7 @@ stay consistent.
 | Placeholder | Where | Notes |
 | --- | --- | --- |
 | `[NAME]` | title, hero, header, footer, JSON-LD | Appears 6 times |
-| `[hello@yourdomain.com]` | hero, contact | Use Email Routing for `hello@` |
-| `[GITHUB_URL]`, `[LINKEDIN_URL]` | hero, footer | |
+| `[hello@urdaibayc.com]` | hero, contact | Use Email Routing for `hello@urdaibayc.com` |
 | `[AI FIRM]`, `[MARKETING FIRM]`, `[BOOTCAMP]` | experience | Employer names |
 | `[NGO]` ×2, `[4 ORGANIZATION NAMES]` | experience | The NGO block is currently a footnote |
 | `[FOCUS AREA ...]` | clinical practice | One line: therapy, assessment, supervision |
