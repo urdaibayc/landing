@@ -110,3 +110,22 @@ npm run preview   # runs on Cloudflare's network with real bindings
 
 Use `preview` when testing something that depends on Cloudflare behaviour (headers, caching,
 custom domains).
+
+## Troubleshooting
+
+### `npm install` skips esbuild / workerd postinstall
+
+npm 11.19+ blocks install scripts by default. If `wrangler` fails to start right after a fresh
+install:
+
+```bash
+npm install-scripts approve esbuild workerd
+npm rebuild esbuild workerd
+```
+
+This is a local-machine quirk; CI images usually run an older npm and are unaffected.
+
+### Custom domain stuck on "pending"
+
+Usually a conflicting DNS record. Check for `A`/`AAAA`/`CNAME` on the same name and delete
+them. Certificate issuance is normally under two minutes.
