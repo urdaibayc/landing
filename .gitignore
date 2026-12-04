@@ -6,3 +6,6 @@ dist/
 .env.*
 *.log
 .DS_Store
+.agents/
+opencode.json
+skills-lock.json

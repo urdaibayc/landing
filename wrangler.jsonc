@@ -10,13 +10,10 @@
     "run_worker_first": true
   },
   "vars": {
-    // APEX_HOST is redirected to CANONICAL_HOST with a 301 in src/worker.js.
-    "APEX_HOST": "urdaibayc.com",
-    "CANONICAL_HOST": "www.urdaibayc.com"
+    "CANONICAL_HOST": "me.urdaibayc.com"
   },
   "routes": [
-    { "pattern": "www.urdaibayc.com", "custom_domain": true },
-    { "pattern": "urdaibayc.com", "custom_domain": true }
+    { "pattern": "me.urdaibayc.com", "custom_domain": true }
   ],
   "observability": {
     "enabled": true

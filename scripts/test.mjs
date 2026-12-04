@@ -1,0 +1,43 @@
+import assert from 'node:assert/strict';
+import { access, readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+
+const pub = (p) => resolve('public', p);
+
+const html = await readFile(pub('index.html'), 'utf8');
+const notFound = await readFile(pub('404.html'), 'utf8');
+const robots = await readFile(pub('robots.txt'), 'utf8');
+const sitemap = await readFile(pub('sitemap.xml'), 'utf8');
+const castsIndex = JSON.parse(await readFile(pub('casts/index.json'), 'utf8'));
+
+// Title, person name, canonical URL
+assert.match(html, /<title>urdaibayc<\/title>/, 'Title must be urdaibayc');
+assert.match(html, /<h1>Cosme Urdaibay<\/h1>/, 'Hero h1 must be Cosme Urdaibay');
+assert.doesNotMatch(html, /\[NAME\]/, 'No [NAME] placeholders should remain');
+assert.match(html, /<link rel="canonical" href="https:\/\/me\.urdaibayc\.com\/" \/>/);
+assert.match(notFound, /<title>Page not found — urdaibayc<\/title>/);
+assert.match(robots, /https:\/\/me\.urdaibayc\.com\/sitemap\.xml/);
+assert.match(sitemap, /<loc>https:\/\/me\.urdaibayc\.com\/<\/loc>/);
+
+// JSON-LD must parse cleanly
+const ldMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+assert.ok(ldMatch, 'JSON-LD script block missing');
+const ld = JSON.parse(ldMatch[1]);
+assert.equal(ld.name, 'Cosme Urdaibay');
+assert.equal(ld.url, 'https://me.urdaibayc.com/');
+
+// Every active local src/href in index.html (ignoring HTML comments) must exist in public/
+const uncommentedHtml = html.replace(/<!--[\s\S]*?-->/g, '');
+for (const match of uncommentedHtml.matchAll(/(?:src|href)="(\/[^"#?]+)"/g)) {
+  const assetPath = match[1].slice(1);
+  await access(pub(assetPath));
+}
+
+// Vendored asciinema player assets exist
+await access(pub('vendor/asciinema-player.js').replace('.js', '.min.js'));
+await access(pub('vendor/asciinema-player.css'));
+
+// casts/index.json has expected shape
+assert.ok(Array.isArray(castsIndex.casts), 'casts/index.json must have a casts array');
+
+console.log('All landing site checks passed.');
