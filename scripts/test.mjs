@@ -40,4 +40,8 @@ await access(pub('vendor/asciinema-player.css'));
 // casts/index.json has expected shape
 assert.ok(Array.isArray(castsIndex.casts), 'casts/index.json must have a casts array');
 
+// CSP permits fetching casts from casts.urdaibayc.com
+const headersText = await readFile(pub('_headers'), 'utf8');
+assert.match(headersText, /connect-src 'self' https:\/\/casts\.urdaibayc\.com/);
+
 console.log('All landing site checks passed.');
