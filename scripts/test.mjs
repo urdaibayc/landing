@@ -40,8 +40,11 @@ await access(pub('vendor/asciinema-player.css'));
 // casts/index.json has expected shape
 assert.ok(Array.isArray(castsIndex.casts), 'casts/index.json must have a casts array');
 
-// CSP permits fetching casts from casts.urdaibayc.com
+// CSP permits fetching casts from casts.urdaibayc.com and Cloudflare Web Analytics
 const headersText = await readFile(pub('_headers'), 'utf8');
-assert.match(headersText, /connect-src 'self' https:\/\/casts\.urdaibayc\.com/);
+assert.match(headersText, /script-src 'self' 'wasm-unsafe-eval' https:\/\/static\.cloudflareinsights\.com/);
+assert.match(headersText, /connect-src 'self' https:\/\/casts\.urdaibayc\.com https:\/\/cloudflareinsights\.com/);
+assert.match(html, /static\.cloudflareinsights\.com\/beacon\.min\.js/);
+assert.match(html, /892b95386da844618e75324be3c98d6e/);
 
 console.log('All landing site checks passed.');
