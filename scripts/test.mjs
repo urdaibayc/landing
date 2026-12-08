@@ -46,5 +46,17 @@ assert.match(headersText, /script-src 'self' 'wasm-unsafe-eval' https:\/\/static
 assert.match(headersText, /connect-src 'self' https:\/\/casts\.urdaibayc\.com https:\/\/cloudflareinsights\.com/);
 assert.match(html, /static\.cloudflareinsights\.com\/beacon\.min\.js/);
 assert.match(html, /892b95386da844618e75324be3c98d6e/);
+assert.match(html, /zonora\.ai/);
+assert.match(html, /Le Wagon/);
+assert.match(html, /EPA Digital/);
+assert.match(html, /SEP-CDMX/);
+assert.match(html, /Fundación Cadavieco/);
+assert.match(html, /DIF-CDMX/);
+assert.match(html, /IPN-CIITEC/);
+assert.match(html, /Universidad Latinoamericana/);
+assert.match(html, /Ironhack/);
+assert.match(html, /Universidad Iberoamericana/);
+assert.match(html, /mailto:hello@urdaibayc\.com/);
+assert.match(html, /https:\/\/urdaibayc\.com\//);
 
 console.log('All landing site checks passed.');
