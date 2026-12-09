@@ -184,6 +184,18 @@ code {
   color: var(--text);
 }
 
+.lang-switch {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.12rem 0.45rem;
+}
+
+.lang-switch:hover {
+  border-color: var(--accent);
+}
+
 @media (max-width: 40rem) {
   .nav li:nth-child(3) {
     display: none;

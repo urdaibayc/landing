@@ -2,7 +2,7 @@
  * Entry Worker for the personal landing site (me.urdaibayc.com).
  *
  * Static files in ./public are served by the ASSETS binding.
- * Enforces HTTPS in production and falls through to static assets.
+ * Enforces HTTPS in production, redirects /en -> /, and falls through to static assets.
  */
 export default {
   async fetch(request, env) {
@@ -16,6 +16,12 @@ export default {
     if (!isLocal && url.protocol === 'http:' && cfVisitor.includes('"http"')) {
       url.protocol = 'https:';
       return Response.redirect(url.toString(), 301);
+    }
+
+    if (url.pathname === '/en' || url.pathname === '/en/') {
+      const target = new URL('/', url);
+      target.search = url.search;
+      return Response.redirect(target.toString(), 301);
     }
 
     return env.ASSETS.fetch(request);
