@@ -367,6 +367,32 @@ code {
   font-size: 0.96rem;
 }
 
+.entry-points {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: 0.65rem;
+  max-width: 62ch;
+}
+
+.entry-points li {
+  position: relative;
+  padding-left: 1.05rem;
+  color: var(--muted);
+  font-size: 0.96rem;
+  line-height: 1.6;
+}
+
+.entry-points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 0.34rem;
+  height: 0.34rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 70%, transparent);
+}
+
 @media (max-width: 46rem) {
   .entry {
     grid-template-columns: 1fr;
